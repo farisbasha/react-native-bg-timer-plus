@@ -176,7 +176,7 @@
     "node": ">=18"
   },
   "devDependencies": {
-    "@babel/core": "^7.29.17",
+    "@babel/core": "^8.1.5",
     "@expo/config-plugins": "^58.0.14",
     "@react-native/babel-preset": "^0.88.2",
     "@react-native/eslint-config": "^0.88.2",
