@@ -1,107 +1,52 @@
 # react-native-bg-timer-plus example app
 
-React Native 0.88 app that exercises the library from this repository. It autolinks the repo under the alias name
-`react-native-background-timer` (see `react-native.config.js`), exactly like an aliased install, so the imports are the
-same ones an app migrating from `react-native-background-timer` uses. Install with `npm ci` in this folder, then follow
-the steps below. `src/deviceTests.ts` holds a deep-link runner (`bgtp://run/<test>`) that prints one `BGTP_RESULT` JSON
-line per check; no device results have been recorded yet.
+The React Native 0.88 example uses this checkout under the `react-native-background-timer` alias. See the [Samsung A22 device results](../README.md#device-tested) for the recorded Android runs.
 
----
+## Install and run
 
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
-
-# Getting Started
-
-> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
-
-## Step 1: Start Metro
-
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
-
-To start the Metro dev server, run the following command from the root of your React Native project:
+Set up the [React Native build tools](https://reactnative.dev/docs/set-up-your-environment) for your platform. From the repository root, install both sets of dependencies:
 
 ```sh
-# Using npm
-npm start
-
-# OR using Yarn
-yarn start
+npm ci
+cd example
+npm ci
 ```
 
-## Step 2: Build and run your app
-
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
-
-### Android
-
-```sh
-# Using npm
-npm run android
-
-# OR using Yarn
-yarn android
-```
-
-### iOS
-
-For iOS, remember to install CocoaPods dependencies (this only needs to be run on first clone or after updating native deps).
-
-The first time you create a new project, run the Ruby bundler to install CocoaPods itself:
+From `example/`, start Metro with `npm start`. In another terminal in `example/`, run `npm run android` with a device or emulator connected. On macOS, install the iOS pods before running the simulator build:
 
 ```sh
 bundle install
-```
-
-Then, and every time you update your native dependencies, run:
-
-```sh
-bundle exec pod install
-```
-
-For more information, please visit [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
-
-```sh
-# Using npm
+(cd ios && bundle exec pod install)
 npm run ios
-
-# OR using Yarn
-yarn ios
 ```
 
-If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
+## Run device checks
 
-This is one way to run your app — you can also build it directly from Android Studio or Xcode.
+With the example app installed, send a `bgtp://run/<test>` link to the runner in [`src/deviceTests.ts`](src/deviceTests.ts).
 
-## Step 3: Modify your app
+```sh
+# Android
+adb shell am start -a android.intent.action.VIEW -d "bgtp://run/selftest" com.bgtimerplus.example
 
-Now that you have successfully run the app, let's make changes!
+# iOS simulator
+xcrun simctl openurl booted "bgtp://run/selftest"
+```
 
-Open `App.tsx` in your text editor of choice and make some changes. When you save, your app will automatically update and reflect these changes — this is powered by [Fast Refresh](https://reactnative.dev/docs/fast-refresh).
+Available checks are `info`, `cancel`, `policy`, `sleep`, `collision`, `drift`, `drift-stop`, `fgs-start`, `fgs-stop`, `fgs-race`, `fgs-badtype`, and `selftest`. The `fgs-*` checks are for Android. `selftest` runs a short set of checks, including the foreground-service checks on Android. Run the longer drift check separately.
 
-When you want to forcefully reload, for example to reset the state of your app, you can perform a full reload:
+For example, `bgtp://run/drift?seconds=900&period=1000` measures drift at one-second intervals for 15 minutes. The drift options are:
 
-- **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Dev Menu**, accessed via <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
-- **iOS**: Press <kbd>R</kbd> in iOS Simulator.
+| Query parameter | Meaning | Default |
+| --- | --- | --- |
+| `period` | Interval in milliseconds | `1000` |
+| `seconds` | Run duration in seconds | `600` |
+| `wakelock` | Android wake-lock mode. Use `whileTimersActive`, `start`, or `never`. | `whileTimersActive` |
+| `fgs=1` | Start the Android foreground service. | Off |
 
-## Congratulations! :tada:
+Use `bgtp://run/drift-stop` to end an active drift run early. When sending a query string through `adb shell`, quote the whole remote command so its shell receives the URL quoted:
 
-You've successfully run and modified your React Native App. :partying_face:
+```sh
+adb shell 'am start -a android.intent.action.VIEW -d "bgtp://run/drift?seconds=900&period=1000" com.bgtimerplus.example'
+```
 
-### Now what?
-
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
-
-# Troubleshooting
-
-If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
-
-# Learn More
-
-To learn more about React Native, take a look at the following resources:
-
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+Each check emits a `BGTP_RESULT` line containing a JSON object with `test` and `pass` fields. For `selftest`, use the final result with `"test":"selftest"` for the overall outcome. On Android, run `adb logcat | grep BGTP_` to see results and progress.
