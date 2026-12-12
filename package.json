@@ -55,7 +55,7 @@
     "!**/.*"
   ],
   "scripts": {
-    "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p plugin/tsconfig.json",
+    "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p plugin/tsconfig.json && tsc -p plugin/tsconfig.test.json",
     "lint": "eslint \"**/*.{js,ts,tsx}\"",
     "test": "jest",
     "build": "bob build && tsc -p plugin/tsconfig.json",
