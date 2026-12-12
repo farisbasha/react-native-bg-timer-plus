@@ -18,18 +18,18 @@ Source: https://github.com/farisbasha/react-native-bg-timer-plus
 
 # react-native-bg-timer-plus
 
-**The maintained, drop-in replacement for [`react-native-background-timer`](https://github.com/ocetnik/react-native-background-timer).**<br>
+**The maintained, drop-in replacement for [`react-native-background-timer`](https://github.com/ocetnik/react-native-background-timer): background `setTimeout` and `setInterval` for React Native on Android and iOS.**<br>
 Same API, same native module (`RNBackgroundTimer`). New **and** Old Architecture. Real native cancel, drift-free
 intervals, an opt-in Android foreground service, a Jest mock, and modern extras.
 
 [![npm version](https://img.shields.io/npm/v/react-native-bg-timer-plus?style=flat-square&color=3049D1)](https://www.npmjs.com/package/react-native-bg-timer-plus)
-[![npm downloads](https://img.shields.io/npm/dm/react-native-bg-timer-plus?style=flat-square)](https://www.npmjs.com/package/react-native-bg-timer-plus)
+[![npm downloads per week](https://img.shields.io/npm/dw/react-native-bg-timer-plus?style=flat-square)](https://www.npmjs.com/package/react-native-bg-timer-plus)
 [![license MIT](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](https://github.com/farisbasha/react-native-bg-timer-plus/blob/main/LICENSE)
 [![CI](https://img.shields.io/github/actions/workflow/status/farisbasha/react-native-bg-timer-plus/ci.yml?branch=main&style=flat-square&label=CI)](https://github.com/farisbasha/react-native-bg-timer-plus/actions/workflows/ci.yml)
-[![New Architecture](https://img.shields.io/badge/New%20Architecture-TurboModule%20%2B%20bridgeless-6E56CF?style=flat-square)](https://reactnative.dev/architecture/landing-page)
-[![Old Architecture](https://img.shields.io/badge/Old%20Architecture-supported-6E56CF?style=flat-square)](#compatibility)
+[![New and Old Architecture](https://img.shields.io/badge/architecture-New%20%2B%20Old-6E56CF?style=flat-square)](#compatibility)
 [![Expo](https://img.shields.io/badge/Expo-config%20plugin-000020?style=flat-square&logo=expo)](#expo)
 [![platforms](https://img.shields.io/badge/platforms-Android%20%7C%20iOS%20%7C%20web-3ddc84?style=flat-square)](#compatibility)
+[![Jest mock included](https://img.shields.io/badge/Jest%20mock-included-99425B?style=flat-square&logo=jest)](#jest)
 
 </div>
 
@@ -39,7 +39,10 @@ and "still maintained?" ([#533](https://github.com/ocetnik/react-native-backgrou
 This package keeps the exact API, so apps **and** the SDKs that depend on it (Daily, CometChat, Jitsi) switch with
 one line.
 
-## 30-second quick start
+## Migrate in one minute
+
+Coming from `react-native-background-timer`? Point its name at this package with one line in `package.json`,
+reinstall and rebuild. No import changes.
 
 ```jsonc
 // package.json: every import keeps working, including the ones inside Daily, CometChat and Jitsi
@@ -58,6 +61,9 @@ import BackgroundTimer from 'react-native-background-timer'; // unchanged
 const id = BackgroundTimer.setInterval(() => console.log('tick'), 1000);
 BackgroundTimer.clearInterval(id); // cancelled natively now
 ```
+
+Then run `npx react-native-bg-timer-plus doctor` to confirm only one package provides `RNBackgroundTimer`.
+New project? `npm install react-native-bg-timer-plus` and import from `'react-native-bg-timer-plus'`.
 
 Versions start at **2.5.0**, so peer ranges such as `"react-native-background-timer": "^2.4.1"`
 (`@daily-co/react-native-daily-js`, `@cometchat/calls-sdk-react-native`) accept it through the alias.
@@ -831,6 +837,25 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [2.5.1] - 2026-12-12
+
+No changes to the library's behaviour. This release updates the README and package keywords on the npm page.
+
+### Docs
+
+- README: the opening line says what the package is (background `setTimeout` and `setInterval` for React Native,
+  a drop-in for `react-native-background-timer`); a "Migrate in one minute" section at the top; badges for weekly
+  downloads, New + Old Architecture and the bundled Jest mock.
+- `package.json` keywords: the `react-native-background-timer` replacement and alternative terms come first.
+- README: a "More from the maintainer" section.
+- Example app README: what each device check does (#17).
+
+### Tests
+
+- Tests for the web bridge (`resolveBridge.web.ts`) (#16) and tick boundary cases (#21).
+
+Thanks to @TariQMah, @dev-sarthi and @bugs0000 for their first contributions.
+
 ## [2.5.0] - 2026-12-08
 
 First release of `react-native-bg-timer-plus`, a drop-in for `react-native-background-timer` 2.4.1. Use it through
@@ -872,5 +897,6 @@ the npm alias `"react-native-background-timer": "npm:react-native-bg-timer-plus@
 - Extra `setTimeout(fn, ms, ...args)` arguments reach the callback; Android `start()` returns a Promise.
 - Web no longer crashes (window timers with the same API).
 
-[Unreleased]: https://github.com/farisbasha/react-native-bg-timer-plus/compare/v2.5.0...HEAD
+[Unreleased]: https://github.com/farisbasha/react-native-bg-timer-plus/compare/v2.5.1...HEAD
+[2.5.1]: https://github.com/farisbasha/react-native-bg-timer-plus/compare/v2.5.0...v2.5.1
 [2.5.0]: https://github.com/farisbasha/react-native-bg-timer-plus/releases/tag/v2.5.0
