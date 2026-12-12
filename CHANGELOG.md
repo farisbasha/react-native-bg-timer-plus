@@ -7,6 +7,25 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [2.5.1] - 2026-12-12
+
+No changes to the library's behaviour. This release updates the README and package keywords on the npm page.
+
+### Docs
+
+- README: the opening line says what the package is (background `setTimeout` and `setInterval` for React Native,
+  a drop-in for `react-native-background-timer`); a "Migrate in one minute" section at the top; badges for weekly
+  downloads, New + Old Architecture and the bundled Jest mock.
+- `package.json` keywords: the `react-native-background-timer` replacement and alternative terms come first.
+- README: a "More from the maintainer" section.
+- Example app README: what each device check does (#17).
+
+### Tests
+
+- Tests for the web bridge (`resolveBridge.web.ts`) (#16) and tick boundary cases (#21).
+
+Thanks to @TariQMah, @dev-sarthi and @bugs0000 for their first contributions.
+
 ## [2.5.0] - 2026-12-08
 
 First release of `react-native-bg-timer-plus`, a drop-in for `react-native-background-timer` 2.4.1. Use it through
@@ -48,5 +67,6 @@ the npm alias `"react-native-background-timer": "npm:react-native-bg-timer-plus@
 - Extra `setTimeout(fn, ms, ...args)` arguments reach the callback; Android `start()` returns a Promise.
 - Web no longer crashes (window timers with the same API).
 
-[Unreleased]: https://github.com/farisbasha/react-native-bg-timer-plus/compare/v2.5.0...HEAD
+[Unreleased]: https://github.com/farisbasha/react-native-bg-timer-plus/compare/v2.5.1...HEAD
+[2.5.1]: https://github.com/farisbasha/react-native-bg-timer-plus/compare/v2.5.0...v2.5.1
 [2.5.0]: https://github.com/farisbasha/react-native-bg-timer-plus/releases/tag/v2.5.0

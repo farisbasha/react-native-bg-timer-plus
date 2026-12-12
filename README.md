@@ -7,18 +7,18 @@
 
 # react-native-bg-timer-plus
 
-**The maintained, drop-in replacement for [`react-native-background-timer`](https://github.com/ocetnik/react-native-background-timer).**<br>
+**The maintained, drop-in replacement for [`react-native-background-timer`](https://github.com/ocetnik/react-native-background-timer): background `setTimeout` and `setInterval` for React Native on Android and iOS.**<br>
 Same API, same native module (`RNBackgroundTimer`). New **and** Old Architecture. Real native cancel, drift-free
 intervals, an opt-in Android foreground service, a Jest mock, and modern extras.
 
 [![npm version](https://img.shields.io/npm/v/react-native-bg-timer-plus?style=flat-square&color=3049D1)](https://www.npmjs.com/package/react-native-bg-timer-plus)
-[![npm downloads](https://img.shields.io/npm/dm/react-native-bg-timer-plus?style=flat-square)](https://www.npmjs.com/package/react-native-bg-timer-plus)
+[![npm downloads per week](https://img.shields.io/npm/dw/react-native-bg-timer-plus?style=flat-square)](https://www.npmjs.com/package/react-native-bg-timer-plus)
 [![license MIT](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](./LICENSE)
 [![CI](https://img.shields.io/github/actions/workflow/status/farisbasha/react-native-bg-timer-plus/ci.yml?branch=main&style=flat-square&label=CI)](https://github.com/farisbasha/react-native-bg-timer-plus/actions/workflows/ci.yml)
-[![New Architecture](https://img.shields.io/badge/New%20Architecture-TurboModule%20%2B%20bridgeless-6E56CF?style=flat-square)](https://reactnative.dev/architecture/landing-page)
-[![Old Architecture](https://img.shields.io/badge/Old%20Architecture-supported-6E56CF?style=flat-square)](#compatibility)
+[![New and Old Architecture](https://img.shields.io/badge/architecture-New%20%2B%20Old-6E56CF?style=flat-square)](#compatibility)
 [![Expo](https://img.shields.io/badge/Expo-config%20plugin-000020?style=flat-square&logo=expo)](#expo)
 [![platforms](https://img.shields.io/badge/platforms-Android%20%7C%20iOS%20%7C%20web-3ddc84?style=flat-square)](#compatibility)
+[![Jest mock included](https://img.shields.io/badge/Jest%20mock-included-99425B?style=flat-square&logo=jest)](#jest)
 
 </div>
 
@@ -28,7 +28,10 @@ and "still maintained?" ([#533](https://github.com/ocetnik/react-native-backgrou
 This package keeps the exact API, so apps **and** the SDKs that depend on it (Daily, CometChat, Jitsi) switch with
 one line.
 
-## 30-second quick start
+## Migrate in one minute
+
+Coming from `react-native-background-timer`? Point its name at this package with one line in `package.json`,
+reinstall and rebuild. No import changes.
 
 ```jsonc
 // package.json: every import keeps working, including the ones inside Daily, CometChat and Jitsi
@@ -47,6 +50,9 @@ import BackgroundTimer from 'react-native-background-timer'; // unchanged
 const id = BackgroundTimer.setInterval(() => console.log('tick'), 1000);
 BackgroundTimer.clearInterval(id); // cancelled natively now
 ```
+
+Then run `npx react-native-bg-timer-plus doctor` to confirm only one package provides `RNBackgroundTimer`.
+New project? `npm install react-native-bg-timer-plus` and import from `'react-native-bg-timer-plus'`.
 
 Versions start at **2.5.0**, so peer ranges such as `"react-native-background-timer": "^2.4.1"`
 (`@daily-co/react-native-daily-js`, `@cometchat/calls-sdk-react-native`) accept it through the alias.
