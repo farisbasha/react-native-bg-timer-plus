@@ -7,6 +7,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+- The Jest mock clears background task expiry listeners on reset, with coverage for expiry events and the interval hook.
+
 ## [2.5.1] - 2026-12-12
 
 No changes to the library's behaviour. This release updates the README and package keywords on the npm page.

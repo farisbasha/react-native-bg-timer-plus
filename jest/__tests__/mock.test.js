@@ -34,6 +34,63 @@ describe('jest mock', () => {
     expect(cb).toHaveBeenCalledTimes(3);
   });
 
+  it('uses the latest background interval callback and clears timers on pause or unmount', () => {
+    const previous = global.IS_REACT_ACT_ENVIRONMENT;
+    global.IS_REACT_ACT_ENVIRONMENT = true;
+    let renderer;
+    try {
+      jest.isolateModules(() => {
+        const React = require('react');
+        const { act, create } = require('react-test-renderer');
+        const { useBackgroundInterval } = require('../index.js');
+        const first = jest.fn();
+        const next = jest.fn();
+        function Interval({ callback, delay }) {
+          useBackgroundInterval(callback, delay);
+          return null;
+        }
+        const render = (callback, delay) => React.createElement(Interval, { callback, delay });
+        try {
+          act(() => {
+            renderer = create(render(first, 100));
+          });
+          jest.advanceTimersByTime(100);
+          expect(first).toHaveBeenCalledTimes(1);
+          jest.advanceTimersByTime(50);
+          act(() => renderer.update(render(next, 100)));
+          jest.advanceTimersByTime(50);
+          expect(first).toHaveBeenCalledTimes(1);
+          expect(next).toHaveBeenCalledTimes(1);
+
+          act(() => renderer.update(render(next, null)));
+          jest.advanceTimersByTime(200);
+          expect(next).toHaveBeenCalledTimes(1);
+          act(() => renderer.update(render(next, 100)));
+          jest.advanceTimersByTime(100);
+          expect(next).toHaveBeenCalledTimes(2);
+        } finally {
+          if (renderer) act(() => renderer.unmount());
+        }
+        jest.advanceTimersByTime(200);
+        expect(next).toHaveBeenCalledTimes(2);
+      });
+    } finally {
+      global.IS_REACT_ACT_ENVIRONMENT = previous;
+    }
+  });
+
+  it('emits default and explicit background task expiry events until reset', () => {
+    const listener = jest.fn();
+    mod.onBackgroundTaskExpiring(listener);
+    BT.__emitBackgroundTaskExpiring();
+    expect(listener).toHaveBeenLastCalledWith({ remaining: 0 });
+    BT.__emitBackgroundTaskExpiring({ remaining: 12 });
+    expect(listener).toHaveBeenLastCalledWith({ remaining: 12 });
+    BT.__reset();
+    BT.__emitBackgroundTaskExpiring();
+    expect(listener).toHaveBeenCalledTimes(2);
+  });
+
   it('sleep + abort', async () => {
     const p = BT.sleep(100);
     jest.advanceTimersByTime(100);
