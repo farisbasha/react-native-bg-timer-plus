@@ -271,6 +271,7 @@ function createMock() {
       instance.clearAll();
       instance.uniqueId = 0;
       finished.clear();
+      listeners.expiring.clear();
     },
     /** Test helper: emit a foreground service event to listeners. */
     __emitForegroundServiceEvent(event) {
