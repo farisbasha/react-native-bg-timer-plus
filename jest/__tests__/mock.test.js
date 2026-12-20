@@ -91,6 +91,14 @@ describe('jest mock', () => {
     expect(listener).toHaveBeenCalledTimes(2);
   });
 
+  it('clears onForegroundServiceEvent listeners on reset', () => {
+    const listener = jest.fn();
+    mod.onForegroundServiceEvent(listener);
+    BT.__reset();
+    BT.__emitForegroundServiceEvent({ state: 'started' });
+    expect(listener).not.toHaveBeenCalled();
+  });
+
   it('sleep + abort', async () => {
     const p = BT.sleep(100);
     jest.advanceTimersByTime(100);
