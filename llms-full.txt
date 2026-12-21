@@ -835,7 +835,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html). Versions start at 2.5.0 so that `^2.4.1` peer ranges of
 `react-native-background-timer` accept this package through an npm alias.
 
-## [Unreleased]
+## [2.5.2] - 2026-12-21
 
 - npm keywords: multi-word keywords are now hyphenated (`timer-stops-in-background`, `react-native-background-timer-alternative`), because npm strips the spaces and the run-together words never matched a search.
 - The Jest mock clears background task expiry and foreground service event listeners on reset, with test coverage for both.
@@ -900,6 +900,6 @@ the npm alias `"react-native-background-timer": "npm:react-native-bg-timer-plus@
 - Extra `setTimeout(fn, ms, ...args)` arguments reach the callback; Android `start()` returns a Promise.
 - Web no longer crashes (window timers with the same API).
 
-[Unreleased]: https://github.com/farisbasha/react-native-bg-timer-plus/compare/v2.5.1...HEAD
+[2.5.2]: https://github.com/farisbasha/react-native-bg-timer-plus/compare/v2.5.1...v2.5.2
 [2.5.1]: https://github.com/farisbasha/react-native-bg-timer-plus/compare/v2.5.0...v2.5.1
 [2.5.0]: https://github.com/farisbasha/react-native-bg-timer-plus/releases/tag/v2.5.0
