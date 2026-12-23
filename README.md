@@ -238,7 +238,7 @@ only if you want the foreground service or the other options in
 | React Native 0.82 and newer (New Architecture only) | Example app on RN 0.89.1 (and before that 0.88.2): Android release build tested on a real device ([below](#device-tested)); iOS built for the simulator |
 | React Native 0.71 to 0.81, New Architecture | RN 0.76.9 Android release build tested on a real device; other versions supported by design (same codegen spec) |
 | React Native 0.71 to 0.81, Old Architecture (bridge) | RN 0.76.9 and 0.71.19 Android release builds tested on a real device (hand-written legacy spec, `TurboReactPackage` before 0.74) |
-| React Native 0.68 to 0.70, Old Architecture | Android release builds of fresh RN 0.68.7, 0.69.12 and 0.70.15 apps with the alias install pass in CI (Gradle 7.3.3 / 7.5.1, AGP 7.0.4 to 7.2.1, JDK 11). Before 2.5.3, autolinking failed on 0.68 and 0.69. iOS not built |
+| React Native 0.68 to 0.70, Old Architecture | Android release builds of fresh RN 0.68.7, 0.69.12 and 0.70.15 apps with the alias install pass in CI (Gradle 7.3.3 / 7.5.1, AGP 7.0.4 to 7.2.1, JDK 11). The RN 0.70.15 app also ran on a real device: native backend, `runBackgroundTimer` ticked 5 times and stopped. Before 2.5.3, autolinking failed on 0.68 and 0.69. iOS not built |
 | Android | minSdk 21+, compiled against max(app compileSdk, 33) |
 | iOS / tvOS | 12.4+ (iOS is built on the simulator only; tvOS is not built) |
 | Web (react-native-web) | Window timers with the same API |
