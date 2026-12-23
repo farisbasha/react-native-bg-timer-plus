@@ -14,6 +14,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
   `NativeEventEmitter` error, and Expo plugin options that have no effect.
 - AGENTS.md: "Verify the result" steps and a "Facts" list for coding agents.
 
+### Tests
+
+- `useBackgroundInterval`: the `missedTickPolicy` and `signal` options, restarting when `delay`, the policy or the signal
+  changes (and not on a plain re-render), a stable handle, and `getStats()` while paused (#18).
+
 ## [2.5.2] - 2026-12-21
 
 - npm keywords: multi-word keywords are now hyphenated (`timer-stops-in-background`, `react-native-background-timer-alternative`), because npm strips the spaces and the run-together words never matched a search.
