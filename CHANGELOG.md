@@ -12,7 +12,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Autolinking on React Native 0.68 and 0.69 (React Native CLI 7 and 8). Those CLIs read the Java package from the
   `package` attribute of the library's `AndroidManifest.xml`, which this library cannot set because AGP 8 rejects it.
   RN 0.69 failed with "No package name found", and RN 0.68 generated `import undefined.RNBackgroundTimerPackage`. A
-  `react-native.config.js` now supplies `packageName` (#13).
+  `react-native.config.js` now points the CLI at a CLI-only manifest that declares the package. Gradle never reads
+  it (#13).
 
 ## [2.5.2] - 2026-12-21
 

@@ -1,51 +1,56 @@
 /**
- * React Native CLI 7 and 8 (RN 0.68 / 0.69) read the Android Java package from the manifest's `package`
- * attribute, which this library cannot set (AGP 8 rejects it). react-native.config.js supplies it instead;
- * it must stay equal to the Gradle namespace and point at the real package class.
+ * React Native CLI 7 and 8 (RN 0.68 / 0.69) read the Android Java package from a manifest `package`
+ * attribute, which the library's real manifest cannot have (AGP 8 rejects it). react-native.config.js
+ * points the CLI at a CLI-only manifest instead; it must stay equal to the Gradle namespace and match
+ * the real package class.
  */
 import * as fs from 'fs';
 import * as path from 'path';
 
 const root = path.join(__dirname, '..', '..');
 const config = require(path.join(root, 'react-native.config.js'));
+const read = (...p: string[]) => fs.readFileSync(path.join(root, ...p), 'utf8');
 
 describe('react-native.config.js', () => {
   const android = config.dependency.platforms.android;
+  const cliManifest = read('android', android.manifestPath);
+  const cliPackage = /package="([^"]+)"/.exec(cliManifest)?.[1];
 
-  it('packageName matches the Gradle namespace and the codegen Java package', () => {
-    const gradle = fs.readFileSync(path.join(root, 'android', 'build.gradle'), 'utf8');
-    expect(gradle).toContain(`namespace "${android.packageName}"`);
-    const pkg = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'));
-    expect(pkg.codegenConfig.android.javaPackageName).toBe(android.packageName);
+  it('the CLI-only manifest declares the Gradle namespace and the codegen Java package', () => {
+    expect(cliPackage).toBe('com.bgtimerplus');
+    expect(read('android', 'build.gradle')).toContain(`namespace "${cliPackage}"`);
+    expect(JSON.parse(read('package.json')).codegenConfig.android.javaPackageName).toBe(cliPackage);
   });
 
   it('the package class lives in that Java package for both package variants', () => {
     for (const variant of ['package-modern', 'package-legacy']) {
       const file = path.join(
-        root,
         'android',
         'src',
         variant,
-        ...android.packageName.split('.'),
+        ...cliPackage!.split('.'),
         'RNBackgroundTimerPackage.java'
       );
-      expect(fs.readFileSync(file, 'utf8')).toContain(`package ${android.packageName};`);
+      expect(read(file)).toContain(`package ${cliPackage};`);
     }
   });
 
-  it('the manifest has no package attribute (AGP 8) and the file ships in the npm package', () => {
-    const manifest = fs.readFileSync(
-      path.join(root, 'android', 'src', 'main', 'AndroidManifest.xml'),
-      'utf8'
-    );
-    expect(manifest).not.toMatch(/\bpackage="/);
-    const pkg = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'));
-    expect(pkg.files).toContain('react-native.config.js');
+  it('Gradle never uses the CLI-only manifest, and the real one has no package attribute (AGP 8)', () => {
+    expect(read('android', 'build.gradle')).not.toContain('src/cli');
+    expect(read('android', 'src', 'main', 'AndroidManifest.xml')).not.toMatch(/\bpackage="/);
+    // Only a package attribute: no permissions or components that could leak into an app.
+    expect(cliManifest).not.toMatch(/<(uses-permission|application|service|receiver)\b/);
   });
 
-  it('uses only keys that React Native CLI accepts for a dependency', () => {
+  it('uses only manifestPath, a key that React Native CLI 7 to today accept for a dependency', () => {
     expect(Object.keys(config)).toEqual(['dependency']);
     expect(Object.keys(config.dependency.platforms)).toEqual(['android']);
-    expect(Object.keys(android)).toEqual(['packageName']);
+    expect(Object.keys(android)).toEqual(['manifestPath']);
+  });
+
+  it('ships in the npm package', () => {
+    const pkg = JSON.parse(read('package.json'));
+    expect(pkg.files).toContain('react-native.config.js');
+    expect(pkg.files).toContain('android');
   });
 });
