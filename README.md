@@ -52,14 +52,50 @@ BackgroundTimer.clearInterval(id); // cancelled natively now
 ```
 
 Then run `npx react-native-bg-timer-plus doctor` to confirm only one package provides `RNBackgroundTimer`.
-New project? `npm install react-native-bg-timer-plus` and import from `'react-native-bg-timer-plus'`.
+New project? See the [quick start](#quick-start-new-project).
 
 Versions start at **2.5.0**, so peer ranges such as `"react-native-background-timer": "^2.4.1"`
 (`@daily-co/react-native-daily-js`, `@cometchat/calls-sdk-react-native`) accept it through the alias.
 
+## Quick start (new project)
+
+Not migrating? Install it under its own name and rebuild the native app (a JS reload is not enough):
+
+```sh
+npm install react-native-bg-timer-plus
+cd ios && pod install && cd ..         # bare React Native
+npx expo run:android                   # Expo: a development build or EAS build (not Expo Go)
+```
+
+```tsx
+import BackgroundTimer, { sleep, useBackgroundInterval } from 'react-native-bg-timer-plus';
+
+// In a component: runs every 5 s, also in the background; `null` pauses it.
+function SyncWhileRunning({ running }: { running: boolean }) {
+  useBackgroundInterval(() => syncNow(), running ? 5000 : null);
+  return null;
+}
+
+// Anywhere: cancellable async delay.
+const ac = new AbortController();
+await sleep(2000, { signal: ac.signal });
+```
+
+Check that the native backend is in the build (once, for example in a dev screen):
+
+```ts
+const info = await BackgroundTimer.getInfo();
+console.log(info.backend); // 'native' when linked; 'js-fallback' means not rebuilt, Expo Go or the web
+```
+
+On Android the CPU can sleep with the screen off, which delays timers. For accurate screen-off timers, call
+`configure({ android: { wakeLock: 'whileTimersActive' } })` (see [`configure`](#configureoptions)), or use the opt-in
+[foreground service](#android-foreground-service-opt-in-off-by-default) for long work. On iOS, read
+[What this cannot do](#what-this-cannot-do-read-this-first) first.
+
 ## Contents
 
-- [Why this beats the alternatives](#why-this-beats-the-alternatives)
+- [Quick start (new project)](#quick-start-new-project) · [Why this beats the alternatives](#why-this-beats-the-alternatives)
 - [What this cannot do (read this first)](#what-this-cannot-do-read-this-first)
 - [Problems it solves](#problems-it-solves)
 - [Install](#install) · [Compatibility](#compatibility)
@@ -580,6 +616,44 @@ Two providers are installed (the original and this one, or a fork). Keep only th
 <summary><b>Dev warning "Native module RNBackgroundTimer not found"</b></summary>
 
 The native app was not rebuilt after install, or you are in Expo Go. Timers fall back to JS timers until you rebuild.
+</details>
+
+<details>
+<summary><b>How do I know the native timer is running and not the JS fallback?</b></summary>
+
+`(await BackgroundTimer.getInfo()).backend` is `'native'` when this package's native module is linked,
+`'legacy-native'` when the native binary is still the original 2.4.1 one, and `'js-fallback'` in Expo Go, on the web
+or before a rebuild. `newArchitecture` in the same object says which architecture the module runs on.
+</details>
+
+<details>
+<summary><b><code>pod install</code> stops with a duplicate <code>RNBackgroundTimer</code> message</b></summary>
+
+Same cause as the Gradle error above: the original package (or a fork) is still installed. Run
+`npm ls react-native-background-timer` to find who brings it, add the `overrides` / `resolutions` entry from
+[Install](#install), reinstall, then `pod install` again.
+</details>
+
+<details>
+<summary><b>Peer dependency warning: <code>react-native-background-timer@^2.4.1</code> (Daily, CometChat, Jitsi)</b></summary>
+
+Install through the alias (`"react-native-background-timer": "npm:react-native-bg-timer-plus@^2.5.0"`). Versions
+start at 2.5.0, so `^2.4.1` accepts it. If the SDK still installs its own copy, add the `overrides` /
+`resolutions` entry.
+</details>
+
+<details>
+<summary><b>Jest: "new NativeEventEmitter() requires a non-null argument" or timers never fire in tests</b></summary>
+
+Use the shipped mock: `"setupFiles": ["react-native-background-timer/jest/setup"]` (or
+`react-native-bg-timer-plus/jest/setup` without the alias), then drive timers with Jest fake timers. See [Jest](#jest).
+</details>
+
+<details>
+<summary><b>Expo: the foreground service or other plugin options have no effect</b></summary>
+
+Config plugins run at build time. After you add or change the plugin entry in `app.json`, run
+`npx expo prebuild --clean` or start a new EAS build. Expo Go never includes the native module.
 </details>
 
 <details>
