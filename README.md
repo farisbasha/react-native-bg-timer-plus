@@ -199,7 +199,7 @@ only if you want the foreground service or the other options in
 
 | | Status in 2.5.0 |
 |---|---|
-| React Native 0.82 and newer (New Architecture only) | Example app on RN 0.88.2: Android release build tested on a real device ([below](#device-tested)); iOS built for the simulator |
+| React Native 0.82 and newer (New Architecture only) | Example app on RN 0.89.1 (and before that 0.88.2): Android release build tested on a real device ([below](#device-tested)); iOS built for the simulator |
 | React Native 0.71 to 0.81, New Architecture | RN 0.76.9 Android release build tested on a real device; other versions supported by design (same codegen spec) |
 | React Native 0.71 to 0.81, Old Architecture (bridge) | RN 0.76.9 and 0.71.19 Android release builds tested on a real device (hand-written legacy spec, `TurboReactPackage` before 0.74) |
 | React Native 0.68 to 0.70 | Best effort (legacy path, same code); not built |
@@ -224,6 +224,7 @@ The same self-test ran on every build. It checks:
 
 | Build | Backend | Result |
 |---|---|---|
+| RN 0.89.1, New Architecture (23 Dec 2026) | native | Self-test pass (`collision` reproduces without `patchGlobalTimers()`, as expected). 3-minute screen-off interval run with `wakeLock: 'whileTimersActive'`: 180 of 180 ticks while Dozing, 0 missed, max phase error 6 ms |
 | RN 0.88, New Architecture (TurboModule, bridgeless) | native | Self-test pass. Also checked by hand: the service was in the foreground with its ongoing notification, and after start-then-stop the app was still running in the same process. 15-minute screen-off interval run [above](#measured-on-a-real-phone) |
 | RN 0.76, Old Architecture (bridge) | native | Self-test pass |
 | RN 0.76, New Architecture | native | Self-test pass |
