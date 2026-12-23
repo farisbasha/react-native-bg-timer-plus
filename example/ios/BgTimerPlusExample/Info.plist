@@ -84,5 +84,7 @@
 	</array>
 	<key>UIViewControllerBasedStatusBarAppearance</key>
 	<true/>
+	<key>RCTUseAssetCatalog</key>
+	<true/>
 </dict>
 </plist>
