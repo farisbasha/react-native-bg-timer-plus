@@ -843,6 +843,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - The example app runs on React Native 0.89.1 (dev dependencies too). Device check on a Samsung Galaxy A22 (Android 13,
   release build, New Architecture): self-test pass, and a 3-minute screen-off interval run fired 180 of 180 ticks, 0 missed.
 
+### Fixed
+
+- Autolinking on React Native 0.68 and 0.69 (React Native CLI 7 and 8). Those CLIs read the Java package from the
+  `package` attribute of the library's `AndroidManifest.xml`, which this library cannot set because AGP 8 rejects it.
+  RN 0.69 failed with "No package name found", and RN 0.68 generated `import undefined.RNBackgroundTimerPackage`. A
+  `react-native.config.js` now points the CLI at a CLI-only manifest that declares the package. Gradle never reads
+  it (#13).
+
 ## [2.5.2] - 2026-12-21
 
 - npm keywords: multi-word keywords are now hyphenated (`timer-stops-in-background`, `react-native-background-timer-alternative`), because npm strips the spaces and the run-together words never matched a search.

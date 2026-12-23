@@ -38,6 +38,7 @@
     "plugin/build",
     "bin",
     "app.plugin.js",
+    "react-native.config.js",
     "*.podspec",
     "llms.txt",
     "AGENTS.md",

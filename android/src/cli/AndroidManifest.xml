@@ -1,0 +1,6 @@
+<!--
+  Read only by React Native CLI autolinking (react-native.config.js "manifestPath"), never by Gradle.
+  CLI 7 and 8 (React Native 0.68 / 0.69) take the Java package from a manifest `package` attribute.
+  The real manifest (src/main) cannot have one, because AGP 8 rejects it; Gradle uses `namespace`.
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.bgtimerplus" />
