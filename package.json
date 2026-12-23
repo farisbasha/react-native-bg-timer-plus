@@ -1,6 +1,6 @@
 {
   "name": "react-native-bg-timer-plus",
-  "version": "2.5.2",
+  "version": "2.5.3",
   "description": "Maintained drop-in replacement for react-native-background-timer: same API and native module (RNBackgroundTimer), New + Old Architecture, real native cancel, drift-free intervals, optional Android foreground service, Jest mock.",
   "main": "./lib/commonjs/index.js",
   "module": "./lib/module/index.js",

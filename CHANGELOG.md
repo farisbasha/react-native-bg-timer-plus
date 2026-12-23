@@ -5,12 +5,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html). Versions start at 2.5.0 so that `^2.4.1` peer ranges of
 `react-native-background-timer` accept this package through an npm alias.
 
-## [Unreleased]
-
-### Compatibility
-
-- The example app runs on React Native 0.89.1 (dev dependencies too). Device check on a Samsung Galaxy A22 (Android 13,
-  release build, New Architecture): self-test pass, and a 3-minute screen-off interval run fired 180 of 180 ticks, 0 missed.
+## [2.5.3] - 2026-12-24
 
 ### Fixed
 
@@ -19,6 +14,25 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
   RN 0.69 failed with "No package name found", and RN 0.68 generated `import undefined.RNBackgroundTimerPackage`. A
   `react-native.config.js` now points the CLI at a CLI-only manifest that declares the package. Gradle never reads
   it (#13).
+
+### Compatibility
+
+- The example app runs on React Native 0.89.1 (dev dependencies too). Device check on a Samsung Galaxy A22 (Android 13,
+  release build, New Architecture): self-test pass, and a 3-minute screen-off interval run fired 180 of 180 ticks, 0 missed.
+- React Native 0.68.7, 0.69.12, 0.70.15 and 0.71.19: fresh Old Architecture apps with the alias install build an Android
+  release APK in CI (they did not on 0.68 and 0.69 before the fix above).
+
+### Docs
+
+- README: a quick start for new projects, including how to check that the native backend is in the build
+  (`getInfo().backend`). New troubleshooting entries: `pod install` duplicate, the `^2.4.1` peer warning, the Jest
+  `NativeEventEmitter` error, and Expo plugin options that have no effect.
+- AGENTS.md: "Verify the result" steps and a "Facts" list for coding agents.
+
+### Tests
+
+- `useBackgroundInterval`: the `missedTickPolicy` and `signal` options, restarting when `delay`, the policy or the signal
+  changes (and not on a plain re-render), a stable handle, and `getStats()` while paused (#18).
 
 ## [2.5.2] - 2026-12-21
 
@@ -85,6 +99,7 @@ the npm alias `"react-native-background-timer": "npm:react-native-bg-timer-plus@
 - Extra `setTimeout(fn, ms, ...args)` arguments reach the callback; Android `start()` returns a Promise.
 - Web no longer crashes (window timers with the same API).
 
+[2.5.3]: https://github.com/farisbasha/react-native-bg-timer-plus/compare/v2.5.2...v2.5.3
 [2.5.2]: https://github.com/farisbasha/react-native-bg-timer-plus/compare/v2.5.1...v2.5.2
 [2.5.1]: https://github.com/farisbasha/react-native-bg-timer-plus/compare/v2.5.0...v2.5.1
 [2.5.0]: https://github.com/farisbasha/react-native-bg-timer-plus/releases/tag/v2.5.0
