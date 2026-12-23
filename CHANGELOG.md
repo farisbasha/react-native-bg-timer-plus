@@ -20,8 +20,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - The example app runs on React Native 0.89.1 (dev dependencies too). Device check on a Samsung Galaxy A22 (Android 13,
   release build, New Architecture): self-test pass, and a 3-minute screen-off interval run fired 180 of 180 ticks, 0 missed.
 - React Native 0.68.7, 0.69.12, 0.70.15 and 0.71.19: fresh Old Architecture apps with the alias install build an Android
-  release APK in CI (they did not on 0.68 and 0.69 before the fix above). On the A22, the RN 0.70.15 app used the
-  native backend on the Old Architecture, and `runBackgroundTimer` ticked and stopped.
+  release APK. This was a one-off check on GitHub-hosted runners, not part of CI. Before the fix above, 0.68 and 0.69
+  did not build. On the A22, the RN 0.70.15 app (compile and target SDK raised to 33 for Play Protect) used the native
+  backend on the Old Architecture, and `runBackgroundTimer` ticked and stopped.
 
 ### Docs
 
