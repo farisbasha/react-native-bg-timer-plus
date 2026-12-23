@@ -5,6 +5,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html). Versions start at 2.5.0 so that `^2.4.1` peer ranges of
 `react-native-background-timer` accept this package through an npm alias.
 
+## [Unreleased]
+
+### Docs
+
+- README: a quick start for new projects, including how to check that the native backend is in the build
+  (`getInfo().backend`). New troubleshooting entries: `pod install` duplicate, the `^2.4.1` peer warning, the Jest
+  `NativeEventEmitter` error, and Expo plugin options that have no effect.
+- AGENTS.md: "Verify the result" steps and a "Facts" list for coding agents.
+
 ## [2.5.2] - 2026-12-21
 
 - npm keywords: multi-word keywords are now hyphenated (`timer-stops-in-background`, `react-native-background-timer-alternative`), because npm strips the spaces and the run-together words never matched a search.
