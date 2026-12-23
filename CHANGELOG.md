@@ -5,7 +5,24 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html). Versions start at 2.5.0 so that `^2.4.1` peer ranges of
 `react-native-background-timer` accept this package through an npm alias.
 
-## [Unreleased]
+## [2.5.3] - 2026-12-24
+
+### Fixed
+
+- Autolinking on React Native 0.68 and 0.69 (React Native CLI 7 and 8). Those CLIs read the Java package from the
+  `package` attribute of the library's `AndroidManifest.xml`, which this library cannot set because AGP 8 rejects it.
+  RN 0.69 failed with "No package name found", and RN 0.68 generated `import undefined.RNBackgroundTimerPackage`. A
+  `react-native.config.js` now points the CLI at a CLI-only manifest that declares the package. Gradle never reads
+  it (#13).
+
+### Compatibility
+
+- The example app runs on React Native 0.89.1 (dev dependencies too). Device check on a Samsung Galaxy A22 (Android 13,
+  release build, New Architecture): self-test pass, and a 3-minute screen-off interval run fired 180 of 180 ticks, 0 missed.
+- React Native 0.68.7, 0.69.12, 0.70.15 and 0.71.19: fresh Old Architecture apps with the alias install build an Android
+  release APK. This was a one-off check on GitHub-hosted runners, not part of CI. Before the fix above, 0.68 and 0.69
+  did not build. On the A22, the RN 0.70.15 app (compile and target SDK raised to 33 for Play Protect) used the native
+  backend on the Old Architecture, and `runBackgroundTimer` ticked and stopped.
 
 ### Docs
 
@@ -84,6 +101,7 @@ the npm alias `"react-native-background-timer": "npm:react-native-bg-timer-plus@
 - Extra `setTimeout(fn, ms, ...args)` arguments reach the callback; Android `start()` returns a Promise.
 - Web no longer crashes (window timers with the same API).
 
+[2.5.3]: https://github.com/farisbasha/react-native-bg-timer-plus/compare/v2.5.2...v2.5.3
 [2.5.2]: https://github.com/farisbasha/react-native-bg-timer-plus/compare/v2.5.1...v2.5.2
 [2.5.1]: https://github.com/farisbasha/react-native-bg-timer-plus/compare/v2.5.0...v2.5.1
 [2.5.0]: https://github.com/farisbasha/react-native-bg-timer-plus/releases/tag/v2.5.0
