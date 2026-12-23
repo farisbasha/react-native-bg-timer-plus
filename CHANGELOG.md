@@ -7,6 +7,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Docs
+
+- README: a quick start for new projects, including how to check that the native backend is in the build
+  (`getInfo().backend`). New troubleshooting entries: `pod install` duplicate, the `^2.4.1` peer warning, the Jest
+  `NativeEventEmitter` error, and Expo plugin options that have no effect.
+- AGENTS.md: "Verify the result" steps and a "Facts" list for coding agents.
+
 ### Tests
 
 - `useBackgroundInterval`: the `missedTickPolicy` and `signal` options, restarting when `delay`, the policy or the signal

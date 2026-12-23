@@ -36,6 +36,29 @@ with an npm alias so every existing import (including inside Daily, CometChat, J
    `jest.mock('react-native-background-timer', () => require('react-native-background-timer/jest'))`.
    Remove any hand-written mock of the old package.
 
+## Verify the result (run these; do not assume)
+1. `npm ls react-native-background-timer` (or `yarn why` / `pnpm why`): every entry resolves to
+   `react-native-bg-timer-plus`, at 2.5.0 or newer.
+2. `npx react-native-bg-timer-plus doctor` prints `OK: one RNBackgroundTimer provider` (exit code 0). Exit code 1 lists
+   the duplicate providers.
+3. The app was rebuilt natively. At runtime `(await BackgroundTimer.getInfo()).backend` is `'native'`.
+   `'legacy-native'` means a stale 2.4.1 binary, and `'js-fallback'` means Expo Go, the web, or no rebuild.
+4. `npm test` passes with the shipped Jest mock.
+5. If you could not rebuild or run the app, tell the user to do it rather than claiming the migration is done.
+
+## Facts (do not guess these)
+- npm name `react-native-bg-timer-plus`, major version 2. The alias range is `^2.5.0`.
+- React Native 0.71+ on the New and Old Architecture. 0.68 to 0.70 is best effort. Expo works in development builds and
+  EAS builds, not Expo Go.
+- Default permissions: `WAKE_LOCK` only. Foreground service permissions and exact alarms are added only through the
+  config plugin options (Expo) or Gradle properties (bare).
+- Expo plugin name: `react-native-bg-timer-plus`, or `react-native-background-timer` when installed through the alias.
+  Config plugins only apply after `npx expo prebuild` or a new EAS build.
+- Default export: a singleton. Named exports: every 2.4.1 method (`setTimeout`, `runBackgroundTimer`, ...) plus `sleep`, `scheduleTimeout`, `scheduleInterval`,
+  `useBackgroundInterval`, `configure`, `getTimerStats`, `getAllTimerStats`, `getActiveTimerCount`, `clearAll`, `getInfo`,
+  `patchGlobalTimers`, `startForegroundService`, `stopForegroundService`, `isForegroundServiceRunning`,
+  `onForegroundServiceEvent`, `onBackgroundTaskExpiring`, `getBackgroundTimeRemaining`, `AbortError`.
+
 ## Rules for code you write
 - Never call `globalThis.setTimeout` from inside code that might be installed as the global timer.
 - Prefer `scheduleTimeout` / `scheduleInterval` with `{ signal }` over manual bookkeeping;
