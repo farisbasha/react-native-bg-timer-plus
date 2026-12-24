@@ -57,6 +57,10 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
+          if gh release view "${GITHUB_REF_NAME}" > /dev/null 2>&1; then
+            echo "::notice::Release ${GITHUB_REF_NAME} already exists; not creating it again."
+            exit 0
+          fi
           V="${GITHUB_REF_NAME#v}"
           awk -v v="$V" '
             $0 ~ "^## \\[" v "\\]" {on=1; next}
